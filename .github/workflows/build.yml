@@ -25,6 +25,7 @@ jobs:
         run: |
           ./scripts/feeds update -a
           ./scripts/feeds install -a
+          sed -i 's|feeds/packages/lang/rust/rust-package.mk|include/rust-package.mk|g' feeds/pon_userspace/airoha-pon-daemons/Makefile feeds/pon_userspace/airoha-ponctl/Makefile
 
       - name: Clone maofan theme packages
         run: |
